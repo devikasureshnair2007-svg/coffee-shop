@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Bliss Coffee Shop</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f1e7;
+    color: #38251b;
+}
+
+header {
+    background: #38251b;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #e6b77b;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #e6b77b;
+}
+
+/* PAGE CONTROL */
+.page {
+    display: none;
+    min-height: 85vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME PAGE */
+.hero {
+    min-height: 550px;
+    background:
+    linear-gradient(rgba(30,15,8,.65), rgba(30,15,8,.65)),
+    url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600')
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #b87945;
+    color: white;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #8c542d;
+}
+
+.section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.section > p {
+    color: #765b49;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    padding-bottom: 20px;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+}
+
+.card p {
+    color: #795b47;
+}
+
+/* MENU PAGE */
+.menu-title {
+    background: #6b432d;
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.menu-title h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.menu-section {
+    padding: 45px 8%;
+    text-align: center;
+}
+
+.menu-section h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.price {
+    color: #a15e2c;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.order-btn {
+    padding: 9px 20px;
+    background: #6b432d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.order-btn:hover {
+    background: #b87945;
+}
+
+footer {
+    background: #38251b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☕ Brew Bliss</div>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('menu')">Menu</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- PAGE 1: HOME -->
+<div id="home" class="page active">
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Start Your Day With Coffee</h1>
+            <p>
+                Welcome to Brew Bliss! Enjoy freshly brewed coffee,
+                delicious flavours and a peaceful atmosphere.
+                Every cup is made with love.
+            </p>
+            <button class="btn" onclick="showPage('menu')">
+                Explore Our Menu
+            </button>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Welcome to Brew Bliss</h2>
+        <p>Where every sip brings happiness.</p>
+
+        <div class="cards">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600">
+                <h3>Fresh Coffee</h3>
+                <p>Made with freshly roasted coffee beans.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600">
+                <h3>Special Flavours</h3>
+                <p>Unique flavours for every coffee lover.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600">
+                <h3>Cozy Atmosphere</h3>
+                <p>A perfect place to relax and enjoy.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- PAGE 2: MENU -->
+<div id="menu" class="page">
+
+    <section class="menu-title">
+        <h1>Our Coffee Menu</h1>
+        <p>Discover your favourite cup of happiness!</p>
+    </section>
+
+    <section class="menu-section">
+        <h2>Our Special Coffee Collection</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600">
+                <h3>Espresso</h3>
+                <p>Strong and rich coffee.</p>
+                <div class="price">₹100</div>
+                <button class="order-btn" onclick="order('Espresso')">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=600">
+                <h3>Cappuccino</h3>
+                <p>Espresso with steamed milk foam.</p>
+                <div class="price">₹150</div>
+                <button class="order-btn" onclick="order('Cappuccino')">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600">
+                <h3>Latte</h3>
+                <p>Smooth coffee with creamy milk.</p>
+                <div class="price">₹170</div>
+                <button class="order-btn" onclick="order('Latte')">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600">
+                <h3>Mocha</h3>
+                <p>A delicious chocolate coffee.</p>
+                <div class="price">₹190</div>
+                <button class="order-btn" onclick="order('Mocha')">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600">
+                <h3>Cold Coffee</h3>
+                <p>Refreshing chilled coffee.</p>
+                <div class="price">₹160</div>
+                <button class="order-btn" onclick="order('Cold Coffee')">
+                    Order Now
+                </button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600">
+                <h3>Caramel Macchiato</h3>
+                <p>Coffee with sweet caramel flavour.</p>
+                <div class="price">₹200</div>
+                <button class="order-btn" onclick="order('Caramel Macchiato')">
+                    Order Now
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- CONTACT SECTION -->
+<div id="contact" class="page">
+    <section class="menu-title">
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you!</p>
+    </section>
+
+    <section class="section">
+        <h2>Brew Bliss Coffee Shop</h2>
+        <p>Email: brewbliss@example.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Opening Hours: 9:00 AM – 9:00 PM</p>
+        <br>
+        <button class="btn" onclick="showPage('home')">
+            Back to Home
+        </button>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 Brew Bliss Coffee Shop | Made with ☕ and Love</p>
+</footer>
+
+<script>
+
+// Switch between website pages
+function showPage(pageId) {
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo(0, 0);
+}
+
+// Coffee order interaction
+function order(coffeeName) {
+    alert("Thank you for choosing " + coffeeName +
+          "! Your order request has been received.");
+}
+
+</script>
+
+</body>
+</html>
